@@ -41,7 +41,7 @@ class JoystickView(QWidget):
 
         borderWidth = 1
         joyRange = 80
-        center = QtCore.QPoint(self.height()/2,self.width()/2)
+        center = QtCore.QPoint(int(self.height()/2), int(self.width()/2))
         
         qp = QPainter()
         qp.begin(self)
@@ -66,7 +66,7 @@ class JoystickView(QWidget):
     def placeStickAtCenter(self):
         stickInitPosH = self.height()/2 - self._stickSize /2 
         stickInitPosW = self.width()/2  - self._stickSize /2
-        self._stickView.setGeometry(stickInitPosH,stickInitPosW,self._stickSize,self._stickSize)
+        self._stickView.setGeometry(int(stickInitPosH), int(stickInitPosW), int(self._stickSize), int(self._stickSize))
 
     def getJoyValue(self):
         return self._stickView.getJoyValue()
@@ -99,7 +99,7 @@ class JoystickPointView(QWidget):
         
         borderWidth = 2
         radius = self.height()/2
-        center = QtCore.QPoint(self.height()/2,self.width()/2) 
+        center = QtCore.QPoint(int(self.height()/2), int(self.width()/2))
         
         # Outer Circle
         qp.setRenderHint(QPainter.Antialiasing, True)
@@ -165,14 +165,14 @@ class JoystickPointView(QWidget):
             pos = self.pos()
         x = pos.x() + (self.width() / 2)
         y = pos.y() + (self.height() / 2)
-        return QtCore.QPoint(x,y)
+        return QtCore.QPoint(int(x), int(y))
     
     def revertCenterPos(self, pos = None):
         if pos is None:
             pos = self.pos()
         x = pos.x() - (self.width() / 2)
         y = pos.y() - (self.height() / 2)
-        return QtCore.QPoint(x,y)    
+        return QtCore.QPoint(int(x), int(y))    
 
     def limitStickMove(self,pos,mode = "square"):
         # Give joystick position from (0,0)
@@ -206,7 +206,7 @@ class JoystickPointView(QWidget):
             else:
                 y = pos.y()
 
-        return QtCore.QPoint(x,y)
+        return QtCore.QPoint(int(x), int(y))
 
     def setMode(self,mode):
         self._mode = mode

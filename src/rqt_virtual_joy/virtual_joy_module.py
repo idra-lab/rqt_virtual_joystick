@@ -108,7 +108,7 @@ class MyPlugin(Plugin):
             self._timer.timeout.connect(self.processTimerShot)
         
         if msec > 0:
-            self._timer.setInterval(msec)
+            self._timer.setInterval(int(msec))
             self._timer.start()
 
 
@@ -122,7 +122,7 @@ class MyPlugin(Plugin):
 
         if self._widget.publishCheckBox.checkState() == QtCore.Qt.Checked:
             rate = self._widget.rateSpinBox.value()
-            self.startIntervalTimer(float(1000.0/rate))
+            self.startIntervalTimer(int(1000.0/rate))
         else:
             self.startIntervalTimer(-1)  # Stop Timer (Stop Publish)
 
